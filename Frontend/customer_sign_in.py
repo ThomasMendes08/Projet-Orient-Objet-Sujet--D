@@ -1,10 +1,12 @@
 
 """
-Nom du fichier       : Admin_login.py
+Nom du fichier       : customer_sign_in.py
 Auteur               : Even
 Date de création     : 15.01.2026
 Date de modification : 23.01.2026
 """
+
+# "834x570"
 
 import customtkinter as ctk
 
@@ -19,8 +21,17 @@ class LoginApp(ctk.CTk):
         # === FENETRE PRINCIPALE ===
 
         self.title("ATELIER+ - Connexion")
-        self.geometry("1251x855")
-        # "834x570"
+        # DIMENSIONS DE LA FENÊTRE
+        largeur = 1251
+        hauteur = 855
+
+        # CALCUL DE LA POSITION AU CENTRE DE L'ÉCRAN
+        x = (self.winfo_screenwidth() - largeur) // 2
+        y = (self.winfo_screenheight() - hauteur) // 2
+
+        # APPLICATION DES DIMENSIONS ET DE LA POSITION
+        self.geometry(f"{largeur}x{hauteur}+{x}+{y}")
+
         self.minsize(1251, 855)
 
         self.configure(fg_color="#F2F5FA")
@@ -128,6 +139,7 @@ class LoginApp(ctk.CTk):
             y=800
         )
 
+
         # ==================================================
         # PARTIE DROITE
         # ==================================================
@@ -148,9 +160,9 @@ class LoginApp(ctk.CTk):
 
         self.login_card = ctk.CTkFrame(
             self.right,
-            width=354,
-            height=450,
-            corner_radius=10,
+            width=480,
+            height=640,
+            corner_radius=14,
             fg_color="#FFFFFF",
             border_width=1,
             border_color="#DCE3ED"
@@ -173,27 +185,27 @@ class LoginApp(ctk.CTk):
             text="Créer votre compte Client",
             font=ctk.CTkFont(
                 family="Arial",
-                size=16,
+                size=22,
                 weight="bold"
             ),
             text_color="#202939"
         )
 
         self.title_label.place(
-            x=27,
-            y=26
+            x=35,
+            y=35
         )
 
         self.subtitle = ctk.CTkLabel(
             self.login_card,
             text="Veuillez saisir vos identifiants pour continuer.",
-            font=ctk.CTkFont(size=8),
+            font=ctk.CTkFont(size=12),
             text_color="#8792A5"
         )
 
         self.subtitle.place(
-            x=27,
-            y=56
+            x=35,
+            y=75
         )
 
         # ==================================================
@@ -203,102 +215,102 @@ class LoginApp(ctk.CTk):
         self.username_label = ctk.CTkLabel(
             self.login_card,
             text="IDENTIFIANT",
-            font=ctk.CTkFont(size=7),
+            font=ctk.CTkFont(size=11),
             text_color="#202939"
         )
 
         self.username_label.place(
-            x=27,
-            y=80
+            x=35,
+            y=115
         )
 
         self.username_entry = ctk.CTkEntry(
             self.login_card,
-            width=298,
-            height=31,
-            corner_radius=5,
+            width=410,
+            height=42,
+            corner_radius=6,
             border_width=1,
             border_color="#DCE3ED",
             fg_color="#FFFFFF",
             text_color="#202939",
             placeholder_text="Nom et prénom",
             placeholder_text_color="#8792A5",
-            font=ctk.CTkFont(size=8)
+            font=ctk.CTkFont(size=12)
         )
 
         self.username_entry.place(
-            x=27,
-            y=96
+            x=35,
+            y=140
         )
 
         # ==================================================
         # TÉLÉPHONE
         # ==================================================
 
-        self.username_label = ctk.CTkLabel(
+        self.phone_label = ctk.CTkLabel(
             self.login_card,
             text="TÉLÉPHONE",
-            font=ctk.CTkFont(size=7),
+            font=ctk.CTkFont(size=11),
             text_color="#202939"
         )
 
-        self.username_label.place(
-            x=27,
-            y=126
+        self.phone_label.place(
+            x=35,
+            y=192
         )
 
-        self.username_entry = ctk.CTkEntry(
+        self.phone_entry = ctk.CTkEntry(
             self.login_card,
-            width=298,
-            height=31,
-            corner_radius=5,
+            width=410,
+            height=42,
+            corner_radius=6,
             border_width=1,
             border_color="#DCE3ED",
             fg_color="#FFFFFF",
             text_color="#202939",
-            placeholder_text="N° de Téléphone",
+            placeholder_text="N° de téléphone",
             placeholder_text_color="#8792A5",
-            font=ctk.CTkFont(size=8)
+            font=ctk.CTkFont(size=12)
         )
 
-        self.username_entry.place(
-            x=27,
-            y=142
+        self.phone_entry.place(
+            x=35,
+            y=217
         )
 
         # ==================================================
-        # E-mail
+        # E-MAIL
         # ==================================================
 
-        self.username_label = ctk.CTkLabel(
+        self.email_label = ctk.CTkLabel(
             self.login_card,
             text="E-MAIL",
-            font=ctk.CTkFont(size=7),
+            font=ctk.CTkFont(size=11),
             text_color="#202939"
         )
 
-        self.username_label.place(
-            x=27,
-            y=172
+        self.email_label.place(
+            x=35,
+            y=269
         )
 
-        self.username_entry = ctk.CTkEntry(
+        self.email_entry = ctk.CTkEntry(
             self.login_card,
-            width=298,
-            height=31,
-            corner_radius=5,
+            width=410,
+            height=42,
+            corner_radius=6,
             border_width=1,
             border_color="#DCE3ED",
             fg_color="#FFFFFF",
             text_color="#202939",
             placeholder_text="E-mail",
             placeholder_text_color="#8792A5",
-            font=ctk.CTkFont(size=8)
+            font=ctk.CTkFont(size=12)
         )
 
-        self.username_entry.place(
-            x=27,
-            y=188
+        self.email_entry.place(
+            x=35,
+            y=294
         )
 
         # ==================================================
@@ -308,20 +320,20 @@ class LoginApp(ctk.CTk):
         self.password_label = ctk.CTkLabel(
             self.login_card,
             text="MOT DE PASSE",
-            font=ctk.CTkFont(size=7),
+            font=ctk.CTkFont(size=11),
             text_color="#202939"
         )
 
         self.password_label.place(
-            x=27,
-            y=218
+            x=35,
+            y=346
         )
 
         self.password_entry = ctk.CTkEntry(
             self.login_card,
-            width=298,
-            height=31,
-            corner_radius=5,
+            width=410,
+            height=42,
+            corner_radius=6,
             border_width=1,
             border_color="#DCE3ED",
             fg_color="#FFFFFF",
@@ -329,86 +341,102 @@ class LoginApp(ctk.CTk):
             placeholder_text="Mot de passe",
             placeholder_text_color="#8792A5",
             show="•",
-            font=ctk.CTkFont(size=8)
+            font=ctk.CTkFont(size=12)
         )
 
         self.password_entry.place(
-            x=27,
-            y=234
+            x=35,
+            y=371
         )
 
         # ==================================================
         # CONFIRMATION DU MOT DE PASSE
         # ==================================================
 
-        self.password_label = ctk.CTkLabel(
+        self.password_confirm_label = ctk.CTkLabel(
             self.login_card,
             text="CONFIRMATION DU MOT DE PASSE",
-            font=ctk.CTkFont(size=7),
+            font=ctk.CTkFont(size=11),
             text_color="#202939"
         )
 
-        self.password_label.place(
-            x=27,
-            y=264
+        self.password_confirm_label.place(
+            x=35,
+            y=423
         )
 
-        self.password_entry = ctk.CTkEntry(
+        self.password_confirm_entry = ctk.CTkEntry(
             self.login_card,
-            width=298,
-            height=31,
-            corner_radius=5,
+            width=410,
+            height=42,
+            corner_radius=6,
             border_width=1,
             border_color="#DCE3ED",
             fg_color="#FFFFFF",
             text_color="#202939",
-            placeholder_text="Mot de passe",
+            placeholder_text="Confirmer le mot de passe",
             placeholder_text_color="#8792A5",
             show="•",
-            font=ctk.CTkFont(size=8)
+            font=ctk.CTkFont(size=12)
         )
 
-        self.password_entry.place(
-            x=27,
-            y=280
+        self.password_confirm_entry.place(
+            x=35,
+            y=448
         )
 
         # ==================================================
         # BOUTON CONNEXION
         # ==================================================
 
+        self.log = ctk.CTkButton(
+            self.login_card,
+            text="Log In",
+            width=60,
+            height=25,
+            fg_color="transparent",
+            hover_color="#E8EDF7",
+            text_color="#3155B7",
+            font=ctk.CTkFont(size=11, weight="bold")
+        )
+
+        self.log.place(
+            x=385,
+            y=490
+        )
+
         self.login_button = ctk.CTkButton(
             self.login_card,
-            text="Se connecter",
-            width=298,
-            height=32,
-            corner_radius=6,
+            text="Créer mon compte",
+            width=410,
+            height=44,
+            corner_radius=7,
             fg_color="#3155B7",
             hover_color="#25449B",
             text_color="#FFFFFF",
-            font=ctk.CTkFont(size=8)
+            font=ctk.CTkFont(size=13, weight="bold")
         )
 
         self.login_button.place(
-            x=27,
-            y=320
+            x=35,
+            y=515
         )
 
         # ==================================================
-        # SEPARATEUR
+        # SÉPARATEUR
         # ==================================================
 
         self.separator = ctk.CTkFrame(
             self.login_card,
-            width=298,
+            width=410,
             height=2,
             corner_radius=0,
             fg_color="#DCE3ED"
         )
 
         self.separator.place(
-            x=27,
-            y=360
+            x=35,
+            y=575
         )
 
         # ==================================================
@@ -418,26 +446,27 @@ class LoginApp(ctk.CTk):
         self.info1 = ctk.CTkLabel(
             self.login_card,
             text="Accès réservé aux comptes client autorisés.",
-            font=ctk.CTkFont(size=7),
+            font=ctk.CTkFont(size=10),
             text_color="#8792A5"
         )
 
         self.info1.place(
-            x=27,
-            y=377
+            x=35,
+            y=580
         )
 
         self.info2 = ctk.CTkLabel(
             self.login_card,
             text="Vos identifiants restent confidentiels.",
-            font=ctk.CTkFont(size=7),
+            font=ctk.CTkFont(size=10),
             text_color="#8792A5"
         )
 
         self.info2.place(
-            x=27,
-            y=399
+            x=35,
+            y=600
         )
+
 
 if __name__ == "__main__":
     app = LoginApp()
