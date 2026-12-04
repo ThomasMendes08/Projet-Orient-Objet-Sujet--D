@@ -69,7 +69,7 @@ class Clients(ctk.CTk):
             btn.pack(fill="x", padx=12, pady=3)
             self.menu_buttons[nom] = btn
 
-        self.selectionner("Vue d'ensemble")
+        self.selectionner("Clients")
 
     def selectionner(self, nom):
         for n, btn in self.menu_buttons.items():
