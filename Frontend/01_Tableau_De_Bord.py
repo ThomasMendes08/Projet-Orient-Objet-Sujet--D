@@ -175,6 +175,5 @@ class TableauDeBord(ctk.CTk):
         return tableau
 
 
-if __name__ == "__main__":
-    app = TableauDeBord()
-    app.mainloop()
+app = TableauDeBord()
+app.mainloop()
