@@ -3,7 +3,13 @@
 # Date: 04.12.26
 
 import customtkinter as ctk
-
+from Frontend.Clients import Clients
+from Frontend.Appareils import Appareils
+from Frontend.Techniciens import Techniciens
+from Frontend.Interventions import Interventions
+from Frontend.Comptes_admin import ComptesAdmins
+from Frontend.Détail_intervention import  DetailInterventions
+from Frontend.Vue_Ensemble import VueEnsemble
 ctk.set_appearance_mode("light")
 
 #Couleurs
@@ -149,36 +155,42 @@ class App(ctk.CTk):
     #Changement de page
     def selectionner(self, nom):
 
-        # Change la couleur du bouton sélectionné
+        # Change la couleur du bouton
         for n, btn in self.menu_buttons.items():
-
             if n == nom:
-                btn.configure(
-                    fg_color=COL_SIDEBAR_ACTIVE
-                )
-
+                btn.configure(fg_color=COL_SIDEBAR_ACTIVE)
             else:
-                btn.configure(
-                    fg_color="transparent"
-                )
+                btn.configure(fg_color="transparent")
 
-
-        # Supprime l'ancienne page
+        # Efface l'ancienne page
         for widget in self.zone.winfo_children():
             widget.destroy()
 
+        # Affiche la bonne page
+        if nom == "Vue d'ensemble":
+            page = VueEnsemble(self.zone)
+            page.creer_contenu()
 
-        # Affiche le nom de la nouvelle page
-        ctk.CTkLabel(
-            self.zone,
-            text=nom,
-            text_color=COL_TITLE,
-            font=ctk.CTkFont(size=30, weight="bold")
-        ).pack(
-            anchor="nw",
-            padx=30,
-            pady=30
-        )
+        elif nom == "Clients":
+            page = Clients(self.zone)
+
+        elif nom == "Appareils":
+            page = Appareils(self.zone)
+
+        elif nom == "Techniciens":
+            page = Techniciens(self.zone)
+
+        elif nom == "Interventions":
+            page = Interventions(self.zone)
+
+        elif nom == "Comptes admin":
+            page = ComptesAdmins(self.zone)
+
+        else:
+            return
+
+        # Affiche la page
+        page.pack(fill="both", expand=True)
 
 app = App()
 app.mainloop()

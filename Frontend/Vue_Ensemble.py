@@ -1,4 +1,4 @@
-# Name : Tableau_De_Bord.py
+# Name : Vue_Ensemble.py
 # Author : Thomas Mendes
 # Date : 04.12.26
 
@@ -37,19 +37,12 @@ MENU = ["Vue d'ensemble", "Clients", "Appareils", "Techniciens",
         "Interventions", "Comptes admin"]
 
 
-class TableauDeBord(ctk.CTk):
-    def __init__(self):
-        super().__init__()
-        self.title("ATELIER+ - Gestion des réparations")
-        self.geometry("1100x720")
-        self.minsize(900, 600)
-        self.configure(fg_color=COL_BG)
-
-        self.grid_columnconfigure(1, weight=1)
-        self.grid_rowconfigure(0, weight=1)
-
-        self.menu_buttons = {}
-        self.creer_contenu()
+class VueEnsemble(ctk.CTkFrame):
+    def __init__(self, parent):
+        super().__init__(
+            parent,
+            fg_color="#f5f7fb"
+        )
 
     # ---------- Contenu principal ----------
     def creer_contenu(self):
@@ -132,7 +125,3 @@ class TableauDeBord(ctk.CTk):
             ctk.CTkFrame(tableau, height=1, fg_color=COL_LINE, corner_radius=0
                          ).grid(row=r * 2 + 1, column=0, columnspan=5, sticky="ew")
         return tableau
-
-
-app = TableauDeBord()
-app.mainloop()
