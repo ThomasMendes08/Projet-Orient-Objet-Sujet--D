@@ -1,4 +1,3 @@
-
 """
 Nom du fichier       : customer_Interventions.py
 Auteur               : Even
@@ -12,177 +11,32 @@ import customtkinter as ctk
 ctk.set_appearance_mode("light")
 
 
-class InterventionsApp(ctk.CTk):
+class InterventionsApp(ctk.CTkFrame):
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, parent):
+        super().__init__(parent)
 
         # ==========================================
         # DONNÉES DES INTERVENTIONS
         # ==========================================
 
-        self.interventions = [
+        self.Interventions = [
             {
-                "Référence": "INT-001",
+                "référence": "INT-001",
                 "appareil": "MacBook Pro",
                 "client": "Camille Perrin",
                 "technicien": "Léa Martin",
                 "date": "06.11.2026",
-                "statut":"En cours"
+                "statut": "En cours"
             }
         ]
 
-        self.intervention = self.interventions[0]
+        # CLIENT ACTUEL
 
-        # === FENETRE PRINCIPALE ===
+        self.Intervention = self.Interventions[0]
 
-        self.title("ATELIER+ - Interventions")
-
-        # DIMENSIONS DE LA FENÊTRE
-
-        largeur = 1251
-        hauteur = 855
-
-        # CENTRAGE DE LA FENÊTRE
-
-        x = (self.winfo_screenwidth() - largeur) // 2
-        y = (self.winfo_screenheight() - hauteur) // 2
-
-        self.geometry(f"{largeur}x{hauteur}+{x}+{y}")
-        self.minsize(1251, 855)
-
-        self.configure(fg_color="#F2F5FA")
-
-        # === CONFIGURATION GRID ===
-
-        self.grid_columnconfigure(0, weight=0)
-        self.grid_columnconfigure(1, weight=1)
+        self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(0, weight=1)
-
-        # ==================================================
-        # PARTIE GAUCHE : BARRE LATERALE
-        # ==================================================
-
-        self.left = ctk.CTkFrame(
-            self,
-            width=205,
-            corner_radius=0,
-            fg_color="#192235"
-        )
-
-        self.left.grid(
-            row=0,
-            column=0,
-            sticky="nsew"
-        )
-
-        self.left.grid_propagate(False)
-
-        # LOGO
-
-        self.logo = ctk.CTkLabel(
-            self.left,
-            text="ATELIER+",
-            font=("Arial", 20, "bold"),
-            text_color="white"
-        )
-
-        self.logo.place(
-            x=25,
-            y=25
-        )
-
-        # SOUS-TITRE
-
-        self.logo_subtitle = ctk.CTkLabel(
-            self.left,
-            text="GESTION DES RÉPARATIONS",
-            font=("Arial", 8),
-            text_color="#AAB4C5"
-        )
-
-        self.logo_subtitle.place(
-            x=25,
-            y=53
-        )
-
-        # MENU
-
-        self.menu_label = ctk.CTkLabel(
-            self.left,
-            text="MENU",
-            font=("Arial", 9),
-            text_color="#AAB4C5"
-        )
-
-        self.menu_label.place(
-            x=25,
-            y=90
-        )
-
-        # APPAREILS
-
-        self.devices_button = ctk.CTkButton(
-            self.left,
-            text="Appareils",
-            width=155,
-            height=38,
-            corner_radius=5,
-            fg_color="transparent",
-            hover_color="#263650",
-            text_color="white",
-            font=("Arial", 12),
-            anchor="w"
-        )
-
-        self.devices_button.place(
-            x=25,
-            y=115
-        )
-
-        # INTERVENTIONS
-
-        self.interventions_button = ctk.CTkButton(
-            self.left,
-            text="Interventions",
-            width=155,
-            height=38,
-            corner_radius=5,
-            fg_color="#344B78",
-            hover_color="#405B8F",
-            text_color="white",
-            font=("Arial", 12),
-            anchor="w"
-        )
-
-        self.interventions_button.place(
-            x=25,
-            y=160
-        )
-
-        # PROFIL
-
-        self.profile_button = ctk.CTkButton(
-            self.left,
-            text="Profil",
-            width=155,
-            height=38,
-            corner_radius=5,
-            fg_color="transparent",
-            hover_color="#263650",
-            text_color="white",
-            font=("Arial", 12),
-            anchor="w"
-        )
-
-        self.profile_button.place(
-            x=25,
-            y=205
-        )
-
-        # ==================================================
-        # PARTIE DROITE
-        # ==================================================
 
         self.right = ctk.CTkFrame(
             self,
@@ -192,7 +46,7 @@ class InterventionsApp(ctk.CTk):
 
         self.right.grid(
             row=0,
-            column=1,
+            column=0,
             sticky="nsew"
         )
 
@@ -420,7 +274,7 @@ class InterventionsApp(ctk.CTk):
 
         self.reference = ctk.CTkLabel(
             self.intervention_frame,
-            text=self.intervention["Référence"],
+            text=self.Intervention["référence"],
             font=("Arial", 11),
             text_color="#202939"
         )
@@ -434,7 +288,7 @@ class InterventionsApp(ctk.CTk):
 
         self.device = ctk.CTkLabel(
             self.intervention_frame,
-            text=self.intervention["appareil"],
+            text=self.Intervention["appareil"],
             font=("Arial", 10),
             text_color="#8792A5"
         )
@@ -448,7 +302,7 @@ class InterventionsApp(ctk.CTk):
 
         self.client = ctk.CTkLabel(
             self.intervention_frame,
-            text=self.intervention["client"],
+            text=self.Intervention["client"],
             font=("Arial", 10),
             text_color="#8792A5"
         )
@@ -462,7 +316,7 @@ class InterventionsApp(ctk.CTk):
 
         self.technician = ctk.CTkLabel(
             self.intervention_frame,
-            text=self.intervention["technicien"],
+            text=self.Intervention["technicien"],
             font=("Arial", 10),
             text_color="#8792A5"
         )
@@ -476,7 +330,7 @@ class InterventionsApp(ctk.CTk):
 
         self.date = ctk.CTkLabel(
             self.intervention_frame,
-            text=self.intervention["date"],
+            text=self.Intervention["date"],
             font=("Arial", 10),
             text_color="#8792A5"
         )
@@ -492,37 +346,27 @@ class InterventionsApp(ctk.CTk):
 
         self.status_frame = ctk.CTkFrame(
             self.intervention_frame,
-            width=80,
-            height=30,
+            width=105,
+            height=27,
             corner_radius=5,
             fg_color="#FFF0D6"
         )
 
         self.status_frame.place(
-            x=840,
-            y=11
+            x=855,
+            y=12
         )
 
         self.status_frame.pack_propagate(False)
 
         self.status = ctk.CTkLabel(
             self.status_frame,
-            text=self.intervention["statut"],
+            text=self.Intervention["statut"],
             font=("Arial", 10),
             text_color="#A66A16"
         )
 
         self.status.place(
             x=10,
-            y=0
+            y=5
         )
-
-
-# ==================================================
-# LANCEMENT DE L'APPLICATION
-# ==================================================
-
-if __name__ == "__main__":
-
-    app = InterventionsApp()
-    app.mainloop()
