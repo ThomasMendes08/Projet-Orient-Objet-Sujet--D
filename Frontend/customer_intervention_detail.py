@@ -2,7 +2,8 @@
 Nom du fichier       : customer_Detail_Intervention.py
 Auteur               : Even
 Date de création     : 07.12.2026
-Date de modification : 07.12.2026
+Date de modification : 11.12.2026
+Modifié par : Thomas Mendes
 """
 
 import customtkinter as ctk
@@ -10,113 +11,20 @@ import customtkinter as ctk
 ctk.set_appearance_mode("light")
 ctk.set_default_color_theme("blue")
 
-class DetailInterventionApp(ctk.CTk):
+class DetailInterventionApp(ctk.CTkFrame):
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, parent):
+        super().__init__(parent)
 
-        # ==================================================
-        # FENÊTRE PRINCIPALE
-        # ==================================================
-        self.title("ATELIER+ - Détail de l'intervention")
-
-        largeur = 1251
-        hauteur = 855
-        x = (self.winfo_screenwidth() - largeur) // 2
-        y = (self.winfo_screenheight() - hauteur) // 2
-
-        self.geometry(f"{largeur}x{hauteur}+{x}+{y}")
-        self.minsize(1251, 855)
-        self.configure(fg_color="#F2F5FA")
-
-        self.grid_columnconfigure(0, weight=0)
-        self.grid_columnconfigure(1, weight=1)
+        self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(0, weight=1)
 
-        # ==================================================
-        # BARRE LATÉRALE
-        # ==================================================
-        self.left = ctk.CTkFrame(
-            self,
-            width=205,
-            corner_radius=0,
-            fg_color="#192235"
-        )
-        self.left.grid(row=0, column=0, sticky="nsew")
-        self.left.grid_propagate(False)
-
-        ctk.CTkLabel(
-            self.left,
-            text="ATELIER+",
-            font=("Arial", 20, "bold"),
-            text_color="white"
-        ).place(x=25, y=25)
-
-        ctk.CTkLabel(
-            self.left,
-            text="GESTION DES RÉPARATIONS",
-            font=("Arial", 8),
-            text_color="#AAB4C5"
-        ).place(x=25, y=53)
-
-        ctk.CTkLabel(
-            self.left,
-            text="MENU",
-            font=("Arial", 9),
-            text_color="#AAB4C5"
-        ).place(x=25, y=90)
-
-        self.devices_button = ctk.CTkButton(
-            self.left,
-            text="Appareils",
-            width=155,
-            height=38,
-            corner_radius=5,
-            fg_color="transparent",
-            hover_color="#263650",
-            text_color="white",
-            font=("Arial", 12),
-            anchor="w"
-        )
-        self.devices_button.place(x=25, y=115)
-
-        self.interventions_button = ctk.CTkButton(
-            self.left,
-            text="Interventions",
-            width=155,
-            height=38,
-            corner_radius=5,
-            fg_color="#344B78",
-            hover_color="#405B8F",
-            text_color="white",
-            font=("Arial", 12),
-            anchor="w"
-        )
-        self.interventions_button.place(x=25, y=160)
-
-        self.profile_button = ctk.CTkButton(
-            self.left,
-            text="Profil",
-            width=155,
-            height=38,
-            corner_radius=5,
-            fg_color="transparent",
-            hover_color="#263650",
-            text_color="white",
-            font=("Arial", 12),
-            anchor="w"
-        )
-        self.profile_button.place(x=25, y=205)
-
-        # ==================================================
-        # ZONE PRINCIPALE
-        # ==================================================
         self.right = ctk.CTkFrame(
             self,
             corner_radius=0,
             fg_color="#F2F5FA"
         )
-        self.right.grid(row=0, column=1, sticky="nsew")
+        self.right.grid(row=0, column=0, sticky="nsew")
         self.right.grid_columnconfigure(0, weight=1)
 
         # Titre et sous-titre
@@ -394,7 +302,3 @@ class DetailInterventionApp(ctk.CTk):
                     height=1,
                     fg_color="#EEF0F4"
                 ).place(x=15, y=y_ligne + 25, relwidth=0.96)
-
-if __name__ == "__main__":
-    app = DetailInterventionApp()
-    app.mainloop()
