@@ -17,6 +17,23 @@ class InterventionsApp(ctk.CTk):
     def __init__(self):
         super().__init__()
 
+        # ==========================================
+        # DONNÉES DES INTERVENTIONS
+        # ==========================================
+
+        self.interventions = [
+            {
+                "Référence": "INT-001",
+                "appareil": "MacBook Pro",
+                "client": "Camille Perrin",
+                "technicien": "Léa Martin",
+                "date": "06.11.2026",
+                "statut":"En cours"
+            }
+        ]
+
+        self.intervention = self.interventions[0]
+
         # === FENETRE PRINCIPALE ===
 
         self.title("ATELIER+ - Interventions")
@@ -403,7 +420,7 @@ class InterventionsApp(ctk.CTk):
 
         self.reference = ctk.CTkLabel(
             self.intervention_frame,
-            text="INT-041",
+            text=self.intervention["Référence"],
             font=("Arial", 11),
             text_color="#202939"
         )
@@ -417,7 +434,7 @@ class InterventionsApp(ctk.CTk):
 
         self.device = ctk.CTkLabel(
             self.intervention_frame,
-            text="MacBook Pro",
+            text=self.intervention["appareil"],
             font=("Arial", 10),
             text_color="#8792A5"
         )
@@ -431,7 +448,7 @@ class InterventionsApp(ctk.CTk):
 
         self.client = ctk.CTkLabel(
             self.intervention_frame,
-            text="Camille Perrin",
+            text=self.intervention["client"],
             font=("Arial", 10),
             text_color="#8792A5"
         )
@@ -445,7 +462,7 @@ class InterventionsApp(ctk.CTk):
 
         self.technician = ctk.CTkLabel(
             self.intervention_frame,
-            text="Léa Martin",
+            text=self.intervention["technicien"],
             font=("Arial", 10),
             text_color="#8792A5"
         )
@@ -459,7 +476,7 @@ class InterventionsApp(ctk.CTk):
 
         self.date = ctk.CTkLabel(
             self.intervention_frame,
-            text="06.11.2026",
+            text=self.intervention["date"],
             font=("Arial", 10),
             text_color="#8792A5"
         )
@@ -475,29 +492,29 @@ class InterventionsApp(ctk.CTk):
 
         self.status_frame = ctk.CTkFrame(
             self.intervention_frame,
-            width=105,
-            height=27,
+            width=80,
+            height=30,
             corner_radius=5,
             fg_color="#FFF0D6"
         )
 
         self.status_frame.place(
-            x=855,
-            y=12
+            x=840,
+            y=11
         )
 
         self.status_frame.pack_propagate(False)
 
         self.status = ctk.CTkLabel(
             self.status_frame,
-            text="En cours",
+            text=self.intervention["statut"],
             font=("Arial", 10),
             text_color="#A66A16"
         )
 
         self.status.place(
             x=10,
-            y=5
+            y=0
         )
 
 
