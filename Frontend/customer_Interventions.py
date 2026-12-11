@@ -1,4 +1,3 @@
-
 """
 Nom du fichier       : customer_Interventions.py
 Auteur               : Even
@@ -12,11 +11,12 @@ import customtkinter as ctk
 ctk.set_appearance_mode("light")
 
 
-class InterventionsApp(ctk.CTk):
+class InterventionsApp(ctk.CTkFrame):
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, parent):
+        super().__init__(parent)
 
+<<<<<<< HEAD
         # ==========================================
         # DONNÉES DES INTERVENTIONS
         # ==========================================
@@ -57,132 +57,10 @@ class InterventionsApp(ctk.CTk):
 
         self.grid_columnconfigure(0, weight=0)
         self.grid_columnconfigure(1, weight=1)
+=======
+        self.grid_columnconfigure(0, weight=1)
+>>>>>>> 36162e365182afb0e314c8f732f3145fddcac545
         self.grid_rowconfigure(0, weight=1)
-
-        # ==================================================
-        # PARTIE GAUCHE : BARRE LATERALE
-        # ==================================================
-
-        self.left = ctk.CTkFrame(
-            self,
-            width=205,
-            corner_radius=0,
-            fg_color="#192235"
-        )
-
-        self.left.grid(
-            row=0,
-            column=0,
-            sticky="nsew"
-        )
-
-        self.left.grid_propagate(False)
-
-        # LOGO
-
-        self.logo = ctk.CTkLabel(
-            self.left,
-            text="ATELIER+",
-            font=("Arial", 20, "bold"),
-            text_color="white"
-        )
-
-        self.logo.place(
-            x=25,
-            y=25
-        )
-
-        # SOUS-TITRE
-
-        self.logo_subtitle = ctk.CTkLabel(
-            self.left,
-            text="GESTION DES RÉPARATIONS",
-            font=("Arial", 8),
-            text_color="#AAB4C5"
-        )
-
-        self.logo_subtitle.place(
-            x=25,
-            y=53
-        )
-
-        # MENU
-
-        self.menu_label = ctk.CTkLabel(
-            self.left,
-            text="MENU",
-            font=("Arial", 9),
-            text_color="#AAB4C5"
-        )
-
-        self.menu_label.place(
-            x=25,
-            y=90
-        )
-
-        # APPAREILS
-
-        self.devices_button = ctk.CTkButton(
-            self.left,
-            text="Appareils",
-            width=155,
-            height=38,
-            corner_radius=5,
-            fg_color="transparent",
-            hover_color="#263650",
-            text_color="white",
-            font=("Arial", 12),
-            anchor="w"
-        )
-
-        self.devices_button.place(
-            x=25,
-            y=115
-        )
-
-        # INTERVENTIONS
-
-        self.interventions_button = ctk.CTkButton(
-            self.left,
-            text="Interventions",
-            width=155,
-            height=38,
-            corner_radius=5,
-            fg_color="#344B78",
-            hover_color="#405B8F",
-            text_color="white",
-            font=("Arial", 12),
-            anchor="w"
-        )
-
-        self.interventions_button.place(
-            x=25,
-            y=160
-        )
-
-        # PROFIL
-
-        self.profile_button = ctk.CTkButton(
-            self.left,
-            text="Profil",
-            width=155,
-            height=38,
-            corner_radius=5,
-            fg_color="transparent",
-            hover_color="#263650",
-            text_color="white",
-            font=("Arial", 12),
-            anchor="w"
-        )
-
-        self.profile_button.place(
-            x=25,
-            y=205
-        )
-
-        # ==================================================
-        # PARTIE DROITE
-        # ==================================================
 
         self.right = ctk.CTkFrame(
             self,
@@ -192,7 +70,7 @@ class InterventionsApp(ctk.CTk):
 
         self.right.grid(
             row=0,
-            column=1,
+            column=0,
             sticky="nsew"
         )
 
@@ -514,6 +392,7 @@ class InterventionsApp(ctk.CTk):
 
         self.status.place(
             x=10,
+<<<<<<< HEAD
             y=0
         )
 
@@ -526,3 +405,7 @@ if __name__ == "__main__":
 
     app = InterventionsApp()
     app.mainloop()
+=======
+            y=5
+        )
+>>>>>>> 36162e365182afb0e314c8f732f3145fddcac545
