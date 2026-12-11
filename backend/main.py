@@ -6,7 +6,7 @@ import customtkinter as ctk
 from Frontend.Clients import Clients
 from Frontend.customer_appareils import AppareilsApp
 from Frontend.Techniciens import Techniciens
-from Frontend.Interventions import Interventions
+from Frontend.customer_Interventions import InterventionsApp
 from Frontend.Comptes_admin import ComptesAdmins
 from Frontend.customer_intervention_detail import  DetailInterventionApp
 from Frontend.Vue_Ensemble import VueEnsemble
@@ -37,7 +37,7 @@ class App(ctk.CTk):
         super().__init__()
 
         self.title("ATELIER+ - Gestion des réparations")
-        self.geometry("1150x770")
+        self.geometry("1250x870")
         self.minsize(900, 600)
         self.configure(fg_color=COL_BG)
 
@@ -181,7 +181,8 @@ class App(ctk.CTk):
             page = Techniciens(self.zone)
 
         elif nom == "Interventions":
-            page = Interventions(self.zone)
+            page = InterventionsApp(self.zone)
+            page.pack(fill="both", expand=True)
 
         elif nom == "Comptes admin":
             page = ComptesAdmins(self.zone)
