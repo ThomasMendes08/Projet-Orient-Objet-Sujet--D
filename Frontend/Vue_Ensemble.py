@@ -28,7 +28,7 @@ STATS = [
 ]
 
 INTERVENTIONS = [
-    ("INT-041", "MacBook Pro", "Camille Perrin", "Léa Martin", "En cours"),
+    ("INT-041", "MacBook Pro", "Olivia Perrin", "Léa Martin", "En cours"),
     ("INT-040", "iPhone 13", "Sarah Rochat", "Non attribué", "Ouverte"),
     ("INT-039", "ThinkPad", "Nicolas Favre", "Alex Dubois", "Terminée"),
 ]

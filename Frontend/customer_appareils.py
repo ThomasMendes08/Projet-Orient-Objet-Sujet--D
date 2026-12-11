@@ -95,7 +95,7 @@ class AppareilsApp(ctk.CTkFrame):
 
         # Données des appareils
         appareils = [
-            ("MacBook Pro 14\"", "C02X_31K", "Camille Perrin", "En atelier"),
+            ("MacBook Pro 14\"", "C02X_31K", "Olivia Perrin", "En atelier"),
         ]
 
         for ligne, appareil in enumerate(appareils, start=1):
