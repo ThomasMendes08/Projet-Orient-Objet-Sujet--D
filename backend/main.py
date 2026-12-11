@@ -26,7 +26,8 @@ MENU = [
     "Appareils",
     "Techniciens",
     "Interventions",
-    "Comptes admin"
+    "Comptes admin",
+    "Détails des interventions"
 ]
 
 
@@ -124,7 +125,6 @@ class App(ctk.CTk):
             pady=(0, 6)
         )
 
-
         # Création des boutons
         for nom in MENU:
 
@@ -150,7 +150,6 @@ class App(ctk.CTk):
             )
 
             self.menu_buttons[nom] = btn
-
 
     #Changement de page
     def selectionner(self, nom):
@@ -185,6 +184,9 @@ class App(ctk.CTk):
 
         elif nom == "Comptes admin":
             page = ComptesAdmins(self.zone)
+
+        elif nom == "Détails des interventions":
+            page = DetailInterventions(self.zone)
 
         else:
             return
