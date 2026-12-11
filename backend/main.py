@@ -4,7 +4,7 @@
 
 import customtkinter as ctk
 from Frontend.Clients import Clients
-from Frontend.Appareils import Appareils
+from Frontend.customer_appareils import AppareilsApp
 from Frontend.Techniciens import Techniciens
 from Frontend.Interventions import Interventions
 from Frontend.Comptes_admin import ComptesAdmins
@@ -174,7 +174,8 @@ class App(ctk.CTk):
             page = Clients(self.zone)
 
         elif nom == "Appareils":
-            page = Appareils(self.zone)
+            page = AppareilsApp(self.zone)
+            page.pack(fill="both", expand=True)
 
         elif nom == "Techniciens":
             page = Techniciens(self.zone)
@@ -187,6 +188,7 @@ class App(ctk.CTk):
 
         elif nom == "Détails des interventions":
             page = DetailInterventions(self.zone)
+
 
         else:
             return
